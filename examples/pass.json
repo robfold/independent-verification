@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "run_id": "example-P",
+  "plan": "import-v1",
+  "build": "demo-1",
+  "environment": "가상 시험",
+  "cases": [
+    {
+      "id": "retry",
+      "expected": "작업 1건",
+      "observed": "작업 1건",
+      "evidence": "import.md#P1",
+      "verdict": "pass"
+    },
+    {
+      "id": "repeat",
+      "expected": "작업 2건",
+      "observed": "작업 2건",
+      "evidence": "import.md#P2",
+      "verdict": "pass"
+    }
+  ],
+  "verdict": "pass"
+}

@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "run_id": "example-H",
+  "plan": "import-v1",
+  "build": "demo-3",
+  "environment": "가상 시험",
+  "cases": [
+    {
+      "id": "retry",
+      "expected": "작업 1건",
+      "observed": "작업 1건",
+      "evidence": "import.md#H1",
+      "verdict": "pass"
+    },
+    {
+      "id": "repeat",
+      "expected": "작업 2건",
+      "observed": "조회 불가",
+      "evidence": "import.md#H2",
+      "verdict": "hold",
+      "reason": "조회 권한이 없어 저장 건수를 확인하지 못했다."
+    }
+  ],
+  "verdict": "hold"
+}

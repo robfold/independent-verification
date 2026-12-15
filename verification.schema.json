@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "독립 검증 결과",
+  "$defs": {
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "expected": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "observed": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "evidence": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "verdict": {
+          "enum": [
+            "pass",
+            "fail",
+            "hold"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "expected",
+        "observed",
+        "evidence",
+        "verdict"
+      ],
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "hold"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reason"
+        ]
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "plan": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "build": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "environment": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "fail",
+        "hold"
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "run_id",
+    "plan",
+    "build",
+    "environment",
+    "cases",
+    "verdict"
+  ],
+  "if": {
+    "properties": {
+      "cases": {
+        "contains": {
+          "properties": {
+            "verdict": {
+              "const": "fail"
+            }
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "verdict": {
+        "const": "fail"
+      }
+    }
+  },
+  "else": {
+    "if": {
+      "properties": {
+        "cases": {
+          "contains": {
+            "properties": {
+              "verdict": {
+                "const": "hold"
+              }
+            }
+          }
+        }
+      }
+    },
+    "then": {
+      "properties": {
+        "verdict": {
+          "const": "hold"
+        }
+      }
+    },
+    "else": {
+      "properties": {
+        "verdict": {
+          "const": "pass"
+        }
+      }
+    }
+  }
+}
