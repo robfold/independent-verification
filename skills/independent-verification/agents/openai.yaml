@@ -1,0 +1,4 @@
+interface:
+  display_name: "독립 검증"
+  short_description: "필수 사례와 실제 증거를 대조해 통과·실패·보류를 판정합니다"
+  default_prompt: "$independent-verification 으로 이 변경의 필수 사례와 실제 증거를 대조해 주세요."
